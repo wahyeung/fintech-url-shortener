@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fintech URL Shortener</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 40px;
+            background-color: #f4f7fb;
+        }
+
+        h1 {
+            color: #1f4e79;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            width: 500px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+        }
+
+        button {
+            margin-top: 10px;
+            padding: 10px;
+            background-color: #1f4e79;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        table {
+            margin-top: 30px;
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        td, th {
+            border: 1px solid #ccc;
+            padding: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Fintech URL Shortener</h1>
+
+    <p>
+        Shorten links for trading dashboards, reports,
+        and client financial portals.
+    </p>
+
+    <form method="POST">
+
+        <input
+            type="text"
+            name="url"
+            placeholder="Enter URL"
+            required
+        >
+
+        <button type="submit">
+            Shorten URL
+        </button>
+
+    </form>
+
+    {% if short_url %}
+
+        <h3>Short URL:</h3>
+
+        <a href="{{ short_url }}">
+            {{ short_url }}
+        </a>
+
+    {% endif %}
+
+    {% if analytics %}
+
+        <h2>Analytics</h2>
+
+        <table>
+
+            <tr>
+                <th>Short Code</th>
+                <th>Original URL</th>
+                <th>Access Count</th>
+            </tr>
+
+            {% for row in analytics %}
+
+            <tr>
+                <td>{{ row[1] }}</td>
+                <td>{{ row[0] }}</td>
+                <td>{{ row[2] }}</td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
